@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ankitforce/coding-agent-rollout-field-guide/schemas/agent-workflow-record.schema.json",
+  "title": "Agent Workflow Record",
+  "type": "object",
+  "required": [
+    "name",
+    "team",
+    "owner",
+    "agent_tool",
+    "task_type",
+    "intended_use",
+    "execution_boundaries",
+    "review",
+    "measurement"
+  ],
+  "properties": {
+    "name": { "type": "string" },
+    "team": { "type": "string" },
+    "owner": { "type": "string" },
+    "agent_tool": { "type": "string" },
+    "repository_or_workspace": { "type": "string" },
+    "task_type": { "type": "string" },
+    "intended_use": {
+      "type": "object",
+      "required": ["problem", "use_when", "avoid_when"],
+      "properties": {
+        "problem": { "type": "string" },
+        "use_when": { "type": "array", "items": { "type": "string" } },
+        "avoid_when": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "execution_boundaries": {
+      "type": "object",
+      "required": ["allowed_commands", "approval_required", "blocked_commands"],
+      "properties": {
+        "allowed_commands": { "type": "array", "items": { "type": "string" } },
+        "approval_required": { "type": "array", "items": { "type": "string" } },
+        "blocked_commands": { "type": "array", "items": { "type": "string" } },
+        "network_boundaries": { "type": "array", "items": { "type": "string" } },
+        "secret_access_boundaries": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["human_reviewer", "acceptance_criteria", "required_checks"],
+      "properties": {
+        "human_reviewer": { "type": "string" },
+        "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+        "required_checks": { "type": "array", "items": { "type": "string" } },
+        "evidence_to_preserve": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["output_proxy", "cost_band", "retention_signal"],
+      "properties": {
+        "output_proxy": { "type": "string" },
+        "cost_band": { "type": "string" },
+        "retention_signal": { "type": "string" },
+        "review_acceptance_signal": { "type": "string" },
+        "known_rework_risk": { "type": "string" }
+      }
+    }
+  }
+}

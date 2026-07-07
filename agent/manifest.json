@@ -1,0 +1,19 @@
+{
+  "name": "coding-agent-rollout-field-guide",
+  "description": "Reusable rollout checklist, peer-adoption playbook, workflow record schema, and agent tasks for scaling coding agents inside teams.",
+  "canonical_article_url": "https://ankitkumar3514.substack.com/p/coding-agents-spread-through-teams",
+  "public_repo_url": "https://github.com/ankitforce/coding-agent-rollout-field-guide",
+  "read_order": [
+    "README.md",
+    "checklists/coding-agent-rollout-checklist.md",
+    "docs/peer-adoption-playbook.md",
+    "schemas/agent-workflow-record.schema.json",
+    "templates/agent-workflow-record.md",
+    "agent/tasks.md"
+  ],
+  "primary_tasks": [
+    "audit-rollout-readiness",
+    "convert-notes-to-workflow-record",
+    "validate-workflow-record"
+  ]
+}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: Coding Agent Rollout Field Guide
+message: If this field guide helps your team, cite the companion article and repository.
+authors:
+  - family-names: Kumar
+    given-names: Ankit
+url: https://github.com/ankitforce/coding-agent-rollout-field-guide
+date-released: 2026-07-07

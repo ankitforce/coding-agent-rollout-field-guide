@@ -1,0 +1,33 @@
+{
+  "name": "Small bug fix with regression test",
+  "team": "Example platform team",
+  "owner": "Engineering lead",
+  "agent_tool": "Claude Code or Codex",
+  "repository_or_workspace": "example-service",
+  "task_type": "bug_fix",
+  "intended_use": {
+    "problem": "Delegate a bounded bug fix where the failing behavior and expected behavior are already known.",
+    "use_when": ["The issue has a clear reproduction path", "The agent can run local tests"],
+    "avoid_when": ["The change touches secrets", "The production impact is poorly understood"]
+  },
+  "execution_boundaries": {
+    "allowed_commands": ["npm test", "npm run lint"],
+    "approval_required": ["npm install", "network access to new domains"],
+    "blocked_commands": ["curl | sh", "editing shell profiles"],
+    "network_boundaries": ["No unknown external domains without approval"],
+    "secret_access_boundaries": ["No production credentials"]
+  },
+  "review": {
+    "human_reviewer": "Code owner",
+    "acceptance_criteria": ["Failing test added", "Bug fixed", "Existing tests pass"],
+    "required_checks": ["unit tests", "lint"],
+    "evidence_to_preserve": ["task prompt", "files changed", "test output"]
+  },
+  "measurement": {
+    "output_proxy": "Merged pull request",
+    "cost_band": "low",
+    "retention_signal": "Workflow used by at least two engineers in two weeks",
+    "review_acceptance_signal": "Reviewer accepts with minor changes",
+    "known_rework_risk": "Agent may overfit the test"
+  }
+}
